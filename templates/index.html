@@ -2,92 +2,158 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Catálogo - Hossana Cosméticos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hosanna</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --rosa-claro: #fce4ec;
+            --rosa-fuerte: #f06292;
+            --rosa-medio: #f8bbd0;
+            --dorado: #c7a17a;
+            --texto: #4a4a4a;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Quicksand', sans-serif;
             margin: 0;
             padding: 0;
-            background: #f8f9fa;
+            background: var(--rosa-claro);
+            color: var(--texto);
         }
+
         header {
-            background: #ff4081;
-            color: white;
+            background: linear-gradient(to right, #f8bbd0, #fce4ec);
             text-align: center;
-            padding: 1rem;
+            padding: 2rem 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin: 0;
+            color: var(--rosa-fuerte);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: #7b4d6d;
+        }
+
         .catalogo {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            padding: 20px;
-            max-width: 1000px;
+            gap: 25px;
+            padding: 30px 20px;
+            max-width: 1200px;
             margin: auto;
         }
+
         .producto {
             background: white;
-            border-radius: 10px;
-            padding: 15px;
-            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
             text-align: center;
+            transition: transform 0.2s ease;
         }
+
+        .producto:hover {
+            transform: translateY(-5px);
+        }
+
         .producto img {
             width: 100%;
-            max-width: 200px;
+            max-width: 220px;
             height: auto;
+            border-radius: 10px;
             object-fit: contain;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            border: 2px solid var(--rosa-medio);
         }
+
         .producto h3 {
+            font-size: 1.3rem;
             margin: 10px 0 5px;
-            color: #333;
+            color: #a64d79;
         }
+
         .producto p {
             margin: 5px 0;
-            color: #555;
+            color: #666;
+            font-size: 0.95rem;
         }
+
         .precio {
             font-weight: bold;
-            font-size: 18px;
-            color: #ff4081;
+            font-size: 1.2rem;
+            color: var(--rosa-fuerte);
+            margin-top: 10px;
         }
+
         .btn-whatsapp {
             display: inline-block;
-            margin-top: 10px;
+            margin-top: 15px;
             background: #25D366;
             color: white;
-            padding: 8px 15px;
-            border-radius: 5px;
+            padding: 10px 20px;
+            border-radius: 30px;
             text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
         }
+
         .btn-whatsapp:hover {
             background: #1ebe5d;
         }
+
+        .no-productos {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #a64d79;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #6e4c64;
+        }
+        
+
     </style>
 </head>
 <body>
     <header>
-        <h1>✨ Hossana Cosméticos ✨</h1>
-        <p>Descubre nuestras novedades y compra fácilmente</p>
+        <h1>✨ Hosanna Cosméticos ✨</h1>
+        <p>Descubre belleza en cada detalle</p>
     </header>
 
     <div class="catalogo">
         {% for producto in productos %}
         <div class="producto">
-            <img src="{{ url_for('static', filename='uploads/' + producto['imagen']) }}" alt="{{ producto['nombre'] }}">
+            <img src="{{ url_for('static', filename='uploads/' + producto['imagen']) }}" alt="Imagen del producto {{ producto['nombre'] }}">
             <h3>{{ producto['nombre'] }}</h3>
             <p>{{ producto['descripcion'] }}</p>
             <p class="precio">${{ producto['precio'] }} MXN</p>
             <a class="btn-whatsapp" 
-               href="https://wa.me/5219631268747?text=Hola,%20me%20interesa%20el%20producto:%20{{ producto['nombre'] }}" 
+               href="https://wa.me/529632655299?text=Hola,%20me%20interesa%20el%20producto:%20{{ producto['nombre'] }}%20que%20cuesta%20${{ producto['precio'] }}%20MXN" 
                target="_blank">
                Comprar por WhatsApp
             </a>
         </div>
         {% else %}
-        <p style="grid-column: 1 / -1; text-align:center;">No hay productos disponibles aún.</p>
+        <p class="no-productos">No hay productos disponibles aún.</p>
         {% endfor %}
     </div>
+
+    <footer>
+        &copy; 2025 Hosanna Cosméticos. Belleza con propósito 🌸
+    </footer>
 </body>
 </html>
